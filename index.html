@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aura Tech - Premium Electronics E-Commerce Store">
+    <title>Aura Tech | Premium E-Commerce</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- React and ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+
+    <!-- Babel Standalone -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <!-- Initialize our App -->
+    <script type="text/babel" data-presets="react,typescript">
+        // The script src loading of babel files sometimes throws CORS or loading errors locally via file:// 
+        // We will fetch and evaluate it to ensure it runs correctly on python http server.
+        const filesToLoad = [
+            'init.tsx',
+            'components/Icons.tsx',
+            'components/Navbar.tsx',
+            'components/Hero.tsx',
+            'components/ProductCard.tsx',
+            'components/Footer.tsx',
+            'pages/HomePage.tsx',
+            'pages/ProductsPage.tsx',
+            'pages/CartPage.tsx',
+            'pages/AboutPage.tsx',
+            'pages/LoginPage.tsx',
+            'pages/ProfilePage.tsx',
+            'app.tsx'
+        ];
+
+        Promise.all(filesToLoad.map(file => fetch(file).then(res => res.text())))
+            .then(codes => {
+                const combinedCode = codes.join('\n\n');
+                const transformed = Babel.transform(combinedCode, { presets: ['react', 'typescript'], filename: 'app.tsx' }).code;
+                eval(transformed);
+            });
+    </script>
+</body>
+</html>
