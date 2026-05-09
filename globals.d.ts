@@ -26,28 +26,57 @@ declare namespace JSX {
 }
 
 // Global Interfaces
+interface Review {
+  id: number;
+  user: string;
+  rating: number;
+  comment: string;
+  date: string;
+}
+
 interface Product {
   id: number;
   title: string;
   category: string;
   price: number;
+  oldPrice?: number;
   rating: number;
   reviews: number;
   image: string;
+  gallery?: string[];
+  description?: string;
+  specs?: { [key: string]: string };
+  colors?: string[];
+  sizes?: string[];
+  reviews_list?: Review[];
 }
 
 interface CartItem {
   product: Product;
   quantity: number;
+  selectedColor?: string;
+  selectedSize?: string;
 }
 
 interface IconProps {
   size?: number;
   className?: string;
+  style?: any;
 }
 
 interface AuthUser {
   email: string;
   name: string;
   avatar?: string;
+  address?: string;
 }
+
+interface Order {
+  id: string;
+  items: CartItem[];
+  total: number;
+  status: 'To Ship' | 'To Receive' | 'Completed';
+  date: string;
+}
+
+declare var supabase: any;

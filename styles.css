@@ -145,7 +145,7 @@ body {
     padding: 0 5%;
     position: relative;
     overflow: hidden;
-    margin-top: 60px;
+
 }
 
 .hero-bg {
@@ -725,3 +725,14 @@ footer {
     border-color: var(--accent-primary);
     color: white;
 }
+
+/* Marketplace Additions */
+.discount-badge { position: absolute; top: 15px; right: 15px; background: #ef4444; color: white; padding: 4px 10px; border-radius: 8px; font-weight: 800; font-size: 0.75rem; z-index: 10; }
+.zoom-container { cursor: zoom-in; overflow: hidden; }
+.zoom-container:hover img { transform: scale(1.5); }
+.flash-sale-badge { background: #ef4444; padding: 4px 8px; border-radius: 4px; font-weight: bold; color: white; }
+voucher-card { background: rgba(139, 92, 246, 0.1); border: 1px dashed var(--accent-primary); border-radius: 12px; padding: 1rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.checkout-step { display: flex; gap: 1rem; align-items: center; margin-bottom: 2rem; opacity: 0.5; }
+.checkout-step.active { opacity: 1; font-weight: bold; }
+.step-circle { width: 30px; height: 30px; border-radius: 50%; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+.search-suggestion-item:hover { background: rgba(255,255,255,0.05); }

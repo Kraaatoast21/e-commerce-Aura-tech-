@@ -1,9 +1,10 @@
 interface ProductsPageProps {
   onAddToCart: (product: Product) => void;
+  onNavigate: (page: string, params?: any) => void;
   searchQuery: string;
 }
 
-const ProductsPage = ({ onAddToCart, searchQuery }: ProductsPageProps) => {
+const ProductsPage = ({ onAddToCart, onNavigate, searchQuery }: ProductsPageProps) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   
   const categories = ['All', ...Array.from(new Set(PRODUCTS.map(p => p.category)))];
@@ -16,7 +17,7 @@ const ProductsPage = ({ onAddToCart, searchQuery }: ProductsPageProps) => {
   });
 
   return (
-    <section className="products-section animate-fade-in" style={{ opacity: 0, animationFillMode: 'forwards', minHeight: '80vh' }}>
+    <section className="products-section animate-fade-in" style={{ minHeight: '80vh' }}>
       <div className="section-header">
         <h2 className="section-title">
           {searchQuery ? `Search Results for "${searchQuery}"` : 'All Products'}
@@ -41,7 +42,7 @@ const ProductsPage = ({ onAddToCart, searchQuery }: ProductsPageProps) => {
       <div className="products-grid">
         {filteredProducts.map((product, index) => (
           <div key={product.id} className="animate-fade-in" style={{ opacity: 0, animationFillMode: 'forwards', height: '100%', animationDelay: `${(index % 3) * 0.1}s` }}>
-            <ProductCard product={product} onAddToCart={onAddToCart} />
+            <ProductCard product={product} onAddToCart={onAddToCart} onNavigate={onNavigate} />
           </div>
         ))}
       </div>

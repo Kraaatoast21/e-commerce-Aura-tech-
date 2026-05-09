@@ -2,49 +2,78 @@
 interface ProfilePageProps {
   user: AuthUser;
   onLogout: () => void;
-  onNavigate: (page: string) => void;
+  onNavigate: (page: string, params?: any) => void;
+  orders: Order[];
 }
 
-const ProfilePage = ({ user, onLogout, onNavigate }: ProfilePageProps) => {
+const ProfilePage = ({ user, onLogout, onNavigate, orders }: ProfilePageProps) => {
+  const [activeTab, setActiveTab] = useState<'To Ship' | 'To Receive' | 'Completed'>('To Ship');
+
+  const filteredOrders = orders.filter(o => o.status === activeTab);
+
   return (
-    <section className="products-section animate-fade-in" style={{ minHeight: '70vh' }}>
-      <div className="section-header">
-        <h2 className="section-title">My Profile</h2>
-      </div>
-      
-      <div style={{ maxWidth: '800px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '2rem' }}>
-        <div className="glass-panel" style={{ textAlign: 'center', padding: '2rem' }}>
-          <img 
-            src={user.avatar || 'https://api.dicebear.com/7.x/avataaars/svg?seed=Aura'} 
-            alt="Avatar" 
-            style={{ width: '120px', height: '120px', borderRadius: '50%', marginBottom: '1.5rem', border: '3px solid var(--accent-primary)' }} 
-          />
-          <h3 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>{user.name}</h3>
-          <p style={{ color: 'var(--text-muted)', marginBottom: '2rem' }}>{user.email}</p>
-          <button className="btn-secondary" onClick={onLogout} style={{ width: '100%', borderColor: '#ef4444', color: '#ef4444' }}>Logout</button>
+    <div className="products-section animate-fade-in" style={{ maxWidth: '1000px' }}>
+      <div className="glass-panel" style={{ padding: '3rem', marginBottom: '3rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '2rem', marginBottom: '3rem' }}>
+          <div style={{ width: '100px', height: '100px', borderRadius: '50%', background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))', display: 'flex', alignItems: 'center', justifyInContent: 'center', fontSize: '3rem' }}>
+            {user.name[0]}
+          </div>
+          <div>
+            <h1 style={{ marginBottom: '0.5rem' }}>{user.name}</h1>
+            <p style={{ color: 'var(--text-muted)' }}>{user.email}</p>
+          </div>
+          <button className="btn-secondary" onClick={onLogout} style={{ marginLeft: 'auto' }}>Logout</button>
         </div>
-        
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-          <div className="glass-panel" style={{ padding: '2rem' }}>
-            <h3 style={{ marginBottom: '1.5rem', fontSize: '1.2rem' }}>Account Overview</h3>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
-              <div style={{ padding: '1rem', background: 'rgba(255,255,255,0.03)', borderRadius: '12px' }}>
-                <div style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '0.5rem' }}>Total Orders</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>12</div>
+
+        <div style={{ display: 'flex', gap: '2rem', borderBottom: '1px solid var(--border-color)', marginBottom: '2rem' }}>
+          {['To Ship', 'To Receive', 'Completed'].map((tab: any) => (
+            <div 
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              style={{ 
+                padding: '1rem 0', 
+                cursor: 'pointer', 
+                borderBottom: activeTab === tab ? '3px solid var(--accent-primary)' : '3px solid transparent',
+                color: activeTab === tab ? 'white' : 'var(--text-muted)',
+                fontWeight: '600',
+                transition: '0.3s'
+              }}
+            >
+              {tab}
+            </div>
+          ))}
+        </div>
+
+        <div className="orders-list" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          {filteredOrders.length > 0 ? filteredOrders.map(order => (
+            <div key={order.id} className="glass-panel" style={{ padding: '1.5rem', background: 'rgba(255,255,255,0.02)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem' }}>
+                <span style={{ color: 'var(--text-muted)' }}>Order ID: {order.id}</span>
+                <span style={{ color: 'var(--accent-primary)', fontWeight: 'bold' }}>{order.status}</span>
               </div>
-              <div style={{ padding: '1rem', background: 'rgba(255,255,255,0.03)', borderRadius: '12px' }}>
-                <div style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '0.5rem' }}>Rewards Points</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: 'var(--accent-primary)' }}>2,450</div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                {order.items.map((item, idx) => (
+                  <div key={idx} style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                    <img src={item.product.image} style={{ width: '50px', height: '50px', objectFit: 'contain', background: 'white', borderRadius: '8px' }} />
+                    <div style={{ flex: 1 }}>
+                      <div style={{ fontWeight: '600' }}>{item.product.title}</div>
+                      <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>x{item.quantity} {item.selectedColor}</div>
+                    </div>
+                    <div>${(item.product.price * item.quantity).toFixed(2)}</div>
+                  </div>
+                ))}
+              </div>
+              <div style={{ borderTop: '1px solid var(--border-color)', marginTop: '1.5rem', paddingTop: '1rem', textAlign: 'right' }}>
+                <span style={{ fontSize: '1.1rem' }}>Total: <strong style={{ color: 'white' }}>${order.total.toFixed(2)}</strong></span>
               </div>
             </div>
-          </div>
-          
-          <div className="glass-panel" style={{ padding: '2rem' }}>
-            <h3 style={{ marginBottom: '1rem', fontSize: '1.2rem' }}>Recent Activity</h3>
-            <p style={{ color: 'var(--text-muted)' }}>No recent activity to show.</p>
-          </div>
+          )) : (
+            <div style={{ textAlign: 'center', padding: '4rem', color: 'var(--text-muted)' }}>
+              No orders in this section.
+            </div>
+          )}
         </div>
       </div>
-    </section>
+    </div>
   );
 };
